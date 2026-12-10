@@ -1,0 +1,5 @@
+serial,station,label,mass,active,axis0,axis1
+a1,A,tap,1,on,2,0
+b1,B,tap,1,on,4,0
+a2,A,rotate,1,on,4,0
+b2,B,rotate,1,on,6,0

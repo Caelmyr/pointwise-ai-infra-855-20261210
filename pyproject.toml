@@ -1,0 +1,6 @@
+[project]
+name = "motion-codes"
+version = "0.1.0"
+description = "Quantized gesture calibration and device tape playback"
+requires-python = ">=3.11"
+dependencies = []
