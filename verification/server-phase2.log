@@ -1,0 +1,17 @@
+127.0.0.1 - - [10/Dec/2026 04:12:32] "GET /healthz HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /refresh/flash HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /refresh/status HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /refresh/cycles HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/import HTTP/1.1" 404 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/import HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/import HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/import HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/read HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/read HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/read HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /packages/inspect HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /packages/inspect HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /packages/inspect HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/import HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/import HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 04:12:32] "POST /recordings/read HTTP/1.1" 404 -

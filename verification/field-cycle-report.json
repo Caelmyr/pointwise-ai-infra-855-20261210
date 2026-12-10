@@ -1,0 +1,6539 @@
+{
+  "task": "gsb_solo_855_1 single-slot field refresh",
+  "generated_at": "2026-12-10T04:12:32+0000",
+  "base_url": "http://127.0.0.1:18591",
+  "db": "/workspace/verification/field-cycle.sqlite3",
+  "port": 18591,
+  "selection_rule": "motion-then-manifest",
+  "chosen": "tap",
+  "all_passed": true,
+  "fatal": null,
+  "checks": [
+    {
+      "step": "sample",
+      "name": "training.csv weighted aggregates are tap (3,0) / rotate (5,0)",
+      "ok": true,
+      "detail": "{'rotate': [5.0, 0.0], 'tap': [3.0, 0.0]}"
+    },
+    {
+      "step": "server",
+      "name": "GET /routes lists the refresh routes",
+      "ok": true,
+      "detail": "['/books/boundary', '/books/current', '/books/delta', '/books/inspect', '/books/save', '/books/switch', '/captures/coverage', '/captures/page', '/cycles/coverage', '/cycles/evaluate', '/cycles/flash', '/cycles/ingest', '/cycles/list', '/cycles/register', '/cycles/status', '/diagnostics/resolution', '/fit', '/fit/compare-stations', '/fit/sensitivity', '/fit/slots', '/grid/compare', '/grid/pack', '/packages/export', '/packages/inspect', '/packages/issue', '/packages/list', '/packages/margins', '/packages/test', '/recordings/capture', '/recordings/compare', '/recordings/download', '/recordings/import', '/recordings/list', '/recordings/read', '/recordings/segments', '/refresh/apply', '/refresh/coverage', '/refresh/cycles', '/refresh/evaluate', '/refresh/flash', '/refresh/ingest', '/refresh/plan', '/refresh/register', '/refresh/status']"
+    },
+    {
+      "step": "round-0",
+      "name": "original codebook activated at epoch 1",
+      "ok": true,
+      "detail": "{'activated': 'field-original-855', 'epoch': 1}"
+    },
+    {
+      "step": "round-0",
+      "name": "old package passes (0,0)->tap20 and (8,0)->rotate10 safety",
+      "ok": true,
+      "detail": "{'book': 'field-original-855', 'accuracy': 1.0, 'recall': {'rotate': 1.0, 'tap': 1.0}, 'accepted': True, 'margin_mean': 64.0, 'probes': [{'clip': 'safety-tap-(0,0)', 'expected': 'tap', 'actual': 'tap', 'code': 20}, {'clip': 'safety-rotate-(8,0)', 'expected': 'rotate', 'actual': 'rotate', 'code': 10}], 'confusions': {'tap': {'tap': 1}, 'rotate': {'rotate': 1}}, 'safety_failures': [], 'safety_missing': []}"
+    },
+    {
+      "step": "round-1",
+      "name": "cycle registered with composite identity manifest",
+      "ok": true,
+      "detail": "{'id': 'field-cycle-855', 'book': 'field-original-855', 'status': 'registered', 'spec': {'book': 'field-original-855', 'cycle': 'field-cycle-855', 'device': 'wrist-field-855', 'gestures': [{'before_cells': [0, 0], 'code': 20, 'label': 'tap', 'order': 0, 'stations': ['A', 'B']}, {'before_cells': [8, 0], 'code': 10, 'label': 'rotate', 'order': 1, 'stations': ['A', 'B']}], 'grid': {'bits': 8, 'step': [1.0, 1.0], 'zero': [0.0, 0.0]}, 'minimum': 1, 'rule': 'motion-then-manifest', 'stations': ['A', 'B']}, 'created_at': '2026-12-10 04:12:32', 'chosen_label': None, 'chosen_code': None, 'selection': None, 'new_book': None, 'package': None, 'flashed_at': None}"
+    },
+    {
+      "step": "shard",
+      "name": "four composite windows merge; resend adds nothing",
+      "ok": true,
+      "detail": "[{'step': 'B-tail-out-of-order', 'received': 1, 'added': 1, 'repeated': 0, 'station_filtered': 0, 'windows': 1}, {'step': 'A-micro-batch', 'received': 2, 'added': 2, 'repeated': 0, 'station_filtered': 0, 'windows': 3}, {'step': 'B-micro-batch', 'received': 1, 'added': 1, 'repeated': 0, 'station_filtered': 0, 'windows': 4}, {'step': 'empty-padding-block', 'received': 0, 'added': 0, 'repeated': 0, 'station_filtered': 0, 'windows': 4}, {'step': 'padded-fixed-width-duplicate', 'received': 2, 'added': 0, 'repeated': 2, 'station_filtered': 0, 'windows': 4}, {'step': 'consistent-full-resend', 'received': 4, 'added': 0, 'repeated': 4, 'station_filtered': 0, 'windows': 4}]"
+    },
+    {
+      "step": "shard",
+      "name": "chunk 1/2/64 yields identical integer slots tap(3,0) rotate(5,0)",
+      "ok": true,
+      "detail": "{'1': {'tap': [3, 0], 'rotate': [5, 0]}, '2': {'tap': [3, 0], 'rotate': [5, 0]}, '64': {'tap': [3, 0], 'rotate': [5, 0]}}"
+    },
+    {
+      "step": "coverage",
+      "name": "every registered gesture has A+B valid coverage; missing=[]",
+      "ok": true,
+      "detail": "{'missing': [], 'coverage': [{'label': 'tap', 'station': 'A', 'count': 1, 'masked': 0, 'mass': 1.0, 'required': True, 'covered': True}, {'label': 'tap', 'station': 'B', 'count': 1, 'masked': 0, 'mass': 1.0, 'required': True, 'covered': True}, {'label': 'rotate', 'station': 'A', 'count': 1, 'masked': 0, 'mass': 1.0, 'required': True, 'covered': True}, {'label': 'rotate', 'station': 'B', 'count': 1, 'masked': 0, 'mass': 1.0, 'required': True, 'covered': True}]}"
+    },
+    {
+      "step": "select",
+      "name": "two candidates pass; rule deterministically selects tap slot 20",
+      "ok": true,
+      "detail": "{'rule': 'motion-then-manifest', 'chosen_label': 'tap', 'chosen_code': 20, 'chosen_cells': [3, 0], 'before_cells': [0, 0], 'motion': [3, 0], 'motion_l1': 3, 'ranking': [{'label': 'tap', 'code': 20, 'eligible': True, 'motion_l1': 3, 'motion_squared': 9, 'manifest_order': 0, 'block_reasons': [], 'chosen': True}, {'label': 'rotate', 'code': 10, 'eligible': True, 'motion_l1': 3, 'motion_squared': 9, 'manifest_order': 1, 'block_reasons': [], 'chosen': False}], 'rationale': 'largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label'}"
+    },
+    {
+      "step": "shard",
+      "name": "stateless /refresh/plan on reversed rows agrees",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "mirror",
+      "name": "unregistered mirror replacement blocks rotate B coverage",
+      "ok": true,
+      "detail": "{'missing': [{'label': 'rotate', 'station': 'B', 'additional': 1}], 'unregistered': ['mirror'], 'eligible': {'tap': True, 'rotate': False}, 'chosen': 'tap'}"
+    },
+    {
+      "step": "conflict",
+      "name": "same (A,take-7) different content blocks tap and flash is 400",
+      "ok": true,
+      "detail": "{'receipt': [{'station': 'A', 'serial': 'take-7', 'label': 'tap', 'problem': 'conflicting window A/take-7 for label tap: same station and local serial carries different content'}], 'blocked': [{'label': 'tap', 'code': 20, 'reasons': ['window-conflict', 'missing-station-coverage'], 'missing': [{'label': 'tap', 'station': 'A', 'additional': 1}], 'conflicts': [{'station': 'A', 'serial': 'take-7', 'problem': 'conflicting window A/take-7 for label tap: same station and local serial carries different content'}]}], 'flash_status': 400, 'flash_error': 'no eligible refresh candidate; blocked: tap:window-conflict,missing-station-coverage', 'writes': 0}"
+    },
+    {
+      "step": "flash",
+      "name": "legal package changes only tap slot 20 to (3,0); safety probes hold",
+      "ok": true,
+      "detail": "{'chosen': {'label': 'tap', 'code': 20, 'before_cells': [0, 0], 'cells': [3, 0], 'motion': [3, 0], 'motion_l1': 3}, 'delta': [{'code': 20, 'before': {'code': 20, 'label': 'tap', 'cells': [0, 0]}, 'after': {'code': 20, 'label': 'tap', 'cells': [3, 0]}, 'motion': [3.0, 0.0]}], 'report': [{'clip': 'safety-tap-(0,0)', 'expected': 'tap', 'actual': 'tap', 'code': 20}, {'clip': 'safety-rotate-(8,0)', 'expected': 'rotate', 'actual': 'rotate', 'code': 10}]}"
+    },
+    {
+      "step": "flash",
+      "name": "in-process retry replays the same package and keeps write count 1",
+      "ok": true,
+      "detail": "{'replay': True, 'same_package': True, 'writes': 1}"
+    },
+    {
+      "step": "edge",
+      "name": "new package moves the (4,0) tie edge rotate(10)->tap(20); (3,0) stays tap",
+      "ok": true,
+      "detail": "{'old': [('edge-(4,0)', 'rotate', 10), ('edge-(3,0)', 'tap', 20)], 'new': [('edge-(4,0)', 'tap', 20), ('edge-(3,0)', 'tap', 20)]}"
+    },
+    {
+      "step": "record",
+      "name": "new-package recording of (4,0),(3,0) is 1414 and reads tap (3,0)",
+      "ok": true,
+      "detail": "{'codes': '1414', 'package': 'a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387', 'decoded_book': 'refresh-field-cycle-855', 'codes_read': [20, 20], 'axes': [[3.0, 0.0], [3.0, 0.0]], 'counts': {'tap': 2}}"
+    },
+    {
+      "step": "restart",
+      "name": "server process restarted and healthy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "restart",
+      "name": "post-restart flash retry replays same package; writes remain 1",
+      "ok": true,
+      "detail": "{'package': 'a44e55bfc945', 'writes': 1, 'cycles': [('field-cycle-855', 'flashed', 1), ('mirror-check-855', 'registered', 0), ('conflict-check-855', 'registered', 0)]}"
+    },
+    {
+      "step": "binding",
+      "name": "unknown package -> 404 explicit; wrong device -> 400 explicit",
+      "ok": true,
+      "detail": "{'unknown': {'status': 404, 'error': \"'unknown device package 0000000000000000000000000000000000000000000000000000000000000000'\"}, 'wrong_device': {'status': 400, 'error': 'recording was uploaded from the wrong wristband: package 501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f is bound to wrist-field-855, but the recording claims wrist-intruder'}}"
+    },
+    {
+      "step": "late-stream",
+      "name": "old-package late tape reads changed slot at OLD coords (0,0)",
+      "ok": true,
+      "detail": "{'captured_book': 'field-original-855', 'retry_identical': True, 'package': '501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f', 'binding_book': 'field-original-855', 'decoded_book': 'field-original-855', 'axes_range': [[0.0, 0.0]], 'axes_full': [[0.0, 0.0], [0.0, 0.0]], 'codes': [20, 20]}"
+    },
+    {
+      "step": "restart",
+      "name": "new recording timeline is identical after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "identity",
+      "name": "old/new packages have distinct ids/digests and the one-slot coordinate delta",
+      "ok": true,
+      "detail": "{'old': {'id': '501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f', 'device': 'wrist-field-855', 'book': 'field-original-855', 'digest': '82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf', 'slots': {'10': [8, 0], '20': [0, 0]}}, 'new': {'id': 'a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387', 'device': 'wrist-field-855', 'book': 'refresh-field-cycle-855', 'digest': '2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c', 'slots': {'10': [8, 0], '20': [3, 0]}}, 'mismatch_status': 400, 'mismatch_error': 'package a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387 is bound to wristband wrist-field-855, not wrist-intruder'}"
+    },
+    {
+      "step": "binding",
+      "name": "recording rebind/code-change rejected; unknown read is 404",
+      "ok": true,
+      "detail": "{'rebind': (400, 'recording sequence has changed content or package'), 'code_change': (400, 'recording sequence has changed content or package'), 'missing': (404, \"'recording does not exist: wrist-field-855#999999'\")}"
+    }
+  ],
+  "observations": {
+    "csv_aggregates": {
+      "rotate": [
+        5.0,
+        0.0
+      ],
+      "tap": [
+        3.0,
+        0.0
+      ]
+    },
+    "windows": [
+      {
+        "serial": "take-7",
+        "station": "A",
+        "label": "tap",
+        "mass": 1.0,
+        "active": true,
+        "axes": [
+          2.0,
+          0.0
+        ]
+      },
+      {
+        "serial": "take-7",
+        "station": "B",
+        "label": "tap",
+        "mass": 1.0,
+        "active": true,
+        "axes": [
+          4.0,
+          0.0
+        ]
+      },
+      {
+        "serial": "spin-4",
+        "station": "A",
+        "label": "rotate",
+        "mass": 1.0,
+        "active": true,
+        "axes": [
+          4.0,
+          0.0
+        ]
+      },
+      {
+        "serial": "spin-4",
+        "station": "B",
+        "label": "rotate",
+        "mass": 1.0,
+        "active": true,
+        "axes": [
+          6.0,
+          0.0
+        ]
+      }
+    ],
+    "packages": {
+      "old": {
+        "id": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+        "book": "field-original-855",
+        "digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf"
+      },
+      "new": {
+        "id": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "book": "refresh-field-cycle-855",
+        "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c"
+      }
+    },
+    "ingest_receipts": [
+      {
+        "step": "B-tail-out-of-order",
+        "received": 1,
+        "added": 1,
+        "repeated": 0,
+        "station_filtered": 0,
+        "windows": 1
+      },
+      {
+        "step": "A-micro-batch",
+        "received": 2,
+        "added": 2,
+        "repeated": 0,
+        "station_filtered": 0,
+        "windows": 3
+      },
+      {
+        "step": "B-micro-batch",
+        "received": 1,
+        "added": 1,
+        "repeated": 0,
+        "station_filtered": 0,
+        "windows": 4
+      },
+      {
+        "step": "empty-padding-block",
+        "received": 0,
+        "added": 0,
+        "repeated": 0,
+        "station_filtered": 0,
+        "windows": 4
+      },
+      {
+        "step": "padded-fixed-width-duplicate",
+        "received": 2,
+        "added": 0,
+        "repeated": 2,
+        "station_filtered": 0,
+        "windows": 4
+      },
+      {
+        "step": "consistent-full-resend",
+        "received": 4,
+        "added": 0,
+        "repeated": 4,
+        "station_filtered": 0,
+        "windows": 4
+      }
+    ],
+    "cells_by_chunk": {
+      "1": {
+        "tap": [
+          3,
+          0
+        ],
+        "rotate": [
+          5,
+          0
+        ]
+      },
+      "2": {
+        "tap": [
+          3,
+          0
+        ],
+        "rotate": [
+          5,
+          0
+        ]
+      },
+      "64": {
+        "tap": [
+          3,
+          0
+        ],
+        "rotate": [
+          5,
+          0
+        ]
+      }
+    },
+    "selection": {
+      "rule": "motion-then-manifest",
+      "chosen_label": "tap",
+      "chosen_code": 20,
+      "chosen_cells": [
+        3,
+        0
+      ],
+      "before_cells": [
+        0,
+        0
+      ],
+      "motion": [
+        3,
+        0
+      ],
+      "motion_l1": 3,
+      "ranking": [
+        {
+          "label": "tap",
+          "code": 20,
+          "eligible": true,
+          "motion_l1": 3,
+          "motion_squared": 9,
+          "manifest_order": 0,
+          "block_reasons": [],
+          "chosen": true
+        },
+        {
+          "label": "rotate",
+          "code": 10,
+          "eligible": true,
+          "motion_l1": 3,
+          "motion_squared": 9,
+          "manifest_order": 1,
+          "block_reasons": [],
+          "chosen": false
+        }
+      ],
+      "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+    },
+    "mirror": {
+      "missing": [
+        {
+          "label": "rotate",
+          "station": "B",
+          "additional": 1
+        }
+      ],
+      "unregistered": [
+        "mirror"
+      ],
+      "eligible": {
+        "tap": true,
+        "rotate": false
+      },
+      "chosen": "tap"
+    },
+    "conflict": {
+      "receipt": [
+        {
+          "station": "A",
+          "serial": "take-7",
+          "label": "tap",
+          "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content"
+        }
+      ],
+      "blocked": [
+        {
+          "label": "tap",
+          "code": 20,
+          "reasons": [
+            "window-conflict",
+            "missing-station-coverage"
+          ],
+          "missing": [
+            {
+              "label": "tap",
+              "station": "A",
+              "additional": 1
+            }
+          ],
+          "conflicts": [
+            {
+              "station": "A",
+              "serial": "take-7",
+              "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content"
+            }
+          ]
+        }
+      ],
+      "flash_status": 400,
+      "flash_error": "no eligible refresh candidate; blocked: tap:window-conflict,missing-station-coverage",
+      "writes": 0
+    },
+    "slot_delta": [
+      {
+        "code": 20,
+        "before": {
+          "code": 20,
+          "label": "tap",
+          "cells": [
+            0,
+            0
+          ]
+        },
+        "after": {
+          "code": 20,
+          "label": "tap",
+          "cells": [
+            3,
+            0
+          ]
+        },
+        "motion": [
+          3.0,
+          0.0
+        ]
+      }
+    ],
+    "edge_classification": {
+      "old": [
+        [
+          "edge-(4,0)",
+          "rotate",
+          10
+        ],
+        [
+          "edge-(3,0)",
+          "tap",
+          20
+        ]
+      ],
+      "new": [
+        [
+          "edge-(4,0)",
+          "tap",
+          20
+        ],
+        [
+          "edge-(3,0)",
+          "tap",
+          20
+        ]
+      ]
+    },
+    "new_recording": {
+      "codes": "1414",
+      "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+      "decoded_book": "refresh-field-cycle-855",
+      "codes_read": [
+        20,
+        20
+      ],
+      "axes": [
+        [
+          3.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0
+        ]
+      ],
+      "counts": {
+        "tap": 2
+      }
+    },
+    "binding_errors": {
+      "unknown": {
+        "status": 404,
+        "error": "'unknown device package 0000000000000000000000000000000000000000000000000000000000000000'"
+      },
+      "wrong_device": {
+        "status": 400,
+        "error": "recording was uploaded from the wrong wristband: package 501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f is bound to wrist-field-855, but the recording claims wrist-intruder"
+      }
+    },
+    "late_old_stream": {
+      "captured_book": "field-original-855",
+      "retry_identical": true,
+      "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+      "binding_book": "field-original-855",
+      "decoded_book": "field-original-855",
+      "axes_range": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "axes_full": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "codes": [
+        20,
+        20
+      ]
+    },
+    "package_identity": {
+      "old": {
+        "id": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+        "device": "wrist-field-855",
+        "book": "field-original-855",
+        "digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+        "slots": {
+          "10": [
+            8,
+            0
+          ],
+          "20": [
+            0,
+            0
+          ]
+        }
+      },
+      "new": {
+        "id": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "device": "wrist-field-855",
+        "book": "refresh-field-cycle-855",
+        "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "slots": {
+          "10": [
+            8,
+            0
+          ],
+          "20": [
+            3,
+            0
+          ]
+        }
+      },
+      "mismatch_status": 400,
+      "mismatch_error": "package a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387 is bound to wristband wrist-field-855, not wrist-intruder"
+    },
+    "server_logs": {
+      "phase1": "/workspace/verification/server-phase1.log",
+      "phase2": "/workspace/verification/server-phase2.log"
+    }
+  },
+  "http_transcript": [
+    {
+      "path": "/routes",
+      "payload": null,
+      "status": 200,
+      "response": {
+        "get": [
+          "/healthz",
+          "/routes"
+        ],
+        "post": [
+          "/books/boundary",
+          "/books/current",
+          "/books/delta",
+          "/books/inspect",
+          "/books/save",
+          "/books/switch",
+          "/captures/coverage",
+          "/captures/page",
+          "/cycles/coverage",
+          "/cycles/evaluate",
+          "/cycles/flash",
+          "/cycles/ingest",
+          "/cycles/list",
+          "/cycles/register",
+          "/cycles/status",
+          "/diagnostics/resolution",
+          "/fit",
+          "/fit/compare-stations",
+          "/fit/sensitivity",
+          "/fit/slots",
+          "/grid/compare",
+          "/grid/pack",
+          "/packages/export",
+          "/packages/inspect",
+          "/packages/issue",
+          "/packages/list",
+          "/packages/margins",
+          "/packages/test",
+          "/recordings/capture",
+          "/recordings/compare",
+          "/recordings/download",
+          "/recordings/import",
+          "/recordings/list",
+          "/recordings/read",
+          "/recordings/segments",
+          "/refresh/apply",
+          "/refresh/coverage",
+          "/refresh/cycles",
+          "/refresh/evaluate",
+          "/refresh/flash",
+          "/refresh/ingest",
+          "/refresh/plan",
+          "/refresh/register",
+          "/refresh/status"
+        ]
+      }
+    },
+    {
+      "path": "/books/save",
+      "payload": {
+        "name": "field-original-855",
+        "grid": {
+          "step": [
+            1,
+            1
+          ],
+          "bits": 8
+        },
+        "slots": [
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              0,
+              0
+            ]
+          },
+          {
+            "code": 10,
+            "label": "rotate",
+            "cells": [
+              8,
+              0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "book": {
+          "name": "field-original-855",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "slots": [
+            {
+              "code": 10,
+              "label": "rotate",
+              "cells": [
+                8,
+                0
+              ]
+            },
+            {
+              "code": 20,
+              "label": "tap",
+              "cells": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf"
+      }
+    },
+    {
+      "path": "/books/switch",
+      "payload": {
+        "name": "field-original-855",
+        "epoch": 0
+      },
+      "status": 200,
+      "response": {
+        "activated": "field-original-855",
+        "epoch": 1
+      }
+    },
+    {
+      "path": "/packages/issue",
+      "payload": {
+        "device": "wrist-field-855",
+        "name": "field-original-855",
+        "probes": [
+          {
+            "clip": "safety-tap-(0,0)",
+            "label": "tap",
+            "axes": [
+              0,
+              0
+            ]
+          },
+          {
+            "clip": "safety-rotate-(8,0)",
+            "label": "rotate",
+            "axes": [
+              8,
+              0
+            ]
+          }
+        ],
+        "safety": [
+          "tap",
+          "rotate"
+        ],
+        "minimum": 1
+      },
+      "status": 200,
+      "response": {
+        "status": "issued",
+        "package": {
+          "device": "wrist-field-855",
+          "book": "field-original-855",
+          "digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+          "calibration": {
+            "name": "field-original-855",
+            "grid": {
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ],
+              "bits": 8
+            },
+            "weights": [
+              1.0,
+              1.0
+            ],
+            "slots": [
+              {
+                "code": 10,
+                "label": "rotate",
+                "cells": [
+                  8,
+                  0
+                ]
+              },
+              {
+                "code": 20,
+                "label": "tap",
+                "cells": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f"
+        },
+        "report": {
+          "book": "field-original-855",
+          "accuracy": 1.0,
+          "recall": {
+            "rotate": 1.0,
+            "tap": 1.0
+          },
+          "accepted": true,
+          "margin_mean": 64.0,
+          "probes": [
+            {
+              "clip": "safety-tap-(0,0)",
+              "expected": "tap",
+              "actual": "tap",
+              "code": 20
+            },
+            {
+              "clip": "safety-rotate-(8,0)",
+              "expected": "rotate",
+              "actual": "rotate",
+              "code": 10
+            }
+          ],
+          "confusions": {
+            "tap": {
+              "tap": 1
+            },
+            "rotate": {
+              "rotate": 1
+            }
+          },
+          "safety_failures": [],
+          "safety_missing": []
+        }
+      }
+    },
+    {
+      "path": "/refresh/register",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "book": "field-original-855",
+        "grid": {
+          "step": [
+            1,
+            1
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "device": "wrist-field-855",
+        "rule": "motion-then-manifest",
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": {
+          "id": "field-cycle-855",
+          "book": "field-original-855",
+          "status": "registered",
+          "spec": {
+            "book": "field-original-855",
+            "cycle": "field-cycle-855",
+            "device": "wrist-field-855",
+            "gestures": [
+              {
+                "before_cells": [
+                  0,
+                  0
+                ],
+                "code": 20,
+                "label": "tap",
+                "order": 0,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "before_cells": [
+                  8,
+                  0
+                ],
+                "code": 10,
+                "label": "rotate",
+                "order": 1,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "minimum": 1,
+            "rule": "motion-then-manifest",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          "created_at": "2026-12-10 04:12:32",
+          "chosen_label": null,
+          "chosen_code": null,
+          "selection": null,
+          "new_book": null,
+          "package": null,
+          "flashed_at": null
+        },
+        "evaluation": {
+          "cycle": "field-cycle-855",
+          "rule": "motion-then-manifest",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "stations": [
+            "A",
+            "B"
+          ],
+          "gestures": [
+            {
+              "label": "tap",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 0,
+              "code": 20,
+              "before_cells": [
+                0,
+                0
+              ]
+            },
+            {
+              "label": "rotate",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 1,
+              "code": 10,
+              "before_cells": [
+                8,
+                0
+              ]
+            }
+          ],
+          "minimum": 1,
+          "windows": {
+            "unique": 0,
+            "included": 0,
+            "conflict_identities": 0,
+            "repeated": 0,
+            "rejected": 0,
+            "station_filtered": 0
+          },
+          "coverage": [
+            {
+              "label": "tap",
+              "station": "A",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "rotate",
+              "station": "A",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "rotate",
+              "station": "B",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            }
+          ],
+          "missing": [
+            {
+              "label": "tap",
+              "station": "A",
+              "additional": 1
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "additional": 1
+            },
+            {
+              "label": "rotate",
+              "station": "A",
+              "additional": 1
+            },
+            {
+              "label": "rotate",
+              "station": "B",
+              "additional": 1
+            }
+          ],
+          "conflicts": [],
+          "rejected": [],
+          "unregistered_labels": [],
+          "extra_stations": [],
+          "candidates": [
+            {
+              "label": "tap",
+              "code": 20,
+              "manifest_order": 0,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                0,
+                0
+              ],
+              "raw": null,
+              "cells": null,
+              "motion": null,
+              "motion_l1": null,
+              "motion_squared": null,
+              "used": 0,
+              "dropped": 0,
+              "mass": 0.0,
+              "station_mass": {},
+              "residual_rms": null,
+              "coverage": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                }
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": [],
+              "eligible": false,
+              "block_reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ]
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "manifest_order": 1,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                8,
+                0
+              ],
+              "raw": null,
+              "cells": null,
+              "motion": null,
+              "motion_l1": null,
+              "motion_squared": null,
+              "used": 0,
+              "dropped": 0,
+              "mass": 0.0,
+              "station_mass": {},
+              "residual_rms": null,
+              "coverage": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                }
+              ],
+              "missing": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": [],
+              "eligible": false,
+              "block_reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ]
+            }
+          ],
+          "blocked": [
+            {
+              "label": "tap",
+              "code": 20,
+              "reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": []
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ],
+              "missing": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": []
+            }
+          ],
+          "selection": {
+            "rule": "motion-then-manifest",
+            "chosen_label": null,
+            "chosen_code": null,
+            "ranking": [
+              {
+                "label": "tap",
+                "code": 20,
+                "eligible": false,
+                "motion_l1": null,
+                "motion_squared": null,
+                "manifest_order": 0,
+                "block_reasons": [
+                  "missing-station-coverage",
+                  "no-valid-vector"
+                ]
+              },
+              {
+                "label": "rotate",
+                "code": 10,
+                "eligible": false,
+                "motion_l1": null,
+                "motion_squared": null,
+                "manifest_order": 1,
+                "block_reasons": [
+                  "missing-station-coverage",
+                  "no-valid-vector"
+                ]
+              }
+            ],
+            "rationale": "no candidate has valid coverage from every required station"
+          },
+          "ready": false
+        },
+        "writes": 0
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": "B-tail",
+        "captures": [
+          {
+            "serial": "spin-4",
+            "station": "B",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              6.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "chunk": "B-tail",
+        "received": 1,
+        "added": 1,
+        "repeated": 0,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 1
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": "A-micro",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "A",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "chunk": "A-micro",
+        "received": 2,
+        "added": 2,
+        "repeated": 0,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 3
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": "B-micro",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "B",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "chunk": "B-micro",
+        "received": 1,
+        "added": 1,
+        "repeated": 0,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 4
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": "pad-empty",
+        "captures": []
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "chunk": "pad-empty",
+        "received": 0,
+        "added": 0,
+        "repeated": 0,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 4
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": "pad-dup",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "chunk": "pad-dup",
+        "received": 2,
+        "added": 0,
+        "repeated": 2,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 4
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": "resend-once",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "take-7",
+            "station": "B",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "A",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "B",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              6.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "chunk": "resend-once",
+        "received": 4,
+        "added": 0,
+        "repeated": 4,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 4
+      }
+    },
+    {
+      "path": "/refresh/evaluate",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": 1
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "rule": "motion-then-manifest",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 0,
+            "code": 20,
+            "before_cells": [
+              0,
+              0
+            ]
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 1,
+            "code": 10,
+            "before_cells": [
+              8,
+              0
+            ]
+          }
+        ],
+        "minimum": 1,
+        "windows": {
+          "unique": 4,
+          "included": 4,
+          "conflict_identities": 0,
+          "repeated": 6,
+          "rejected": 0,
+          "station_filtered": 0
+        },
+        "coverage": [
+          {
+            "label": "tap",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "tap",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          }
+        ],
+        "missing": [],
+        "conflicts": [],
+        "rejected": [],
+        "unregistered_labels": [],
+        "extra_stations": [],
+        "candidates": [
+          {
+            "label": "tap",
+            "code": 20,
+            "manifest_order": 0,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "raw": [
+              3.0,
+              0.0
+            ],
+            "cells": [
+              3,
+              0
+            ],
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "tap",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "tap",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          },
+          {
+            "label": "rotate",
+            "code": 10,
+            "manifest_order": 1,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              8,
+              0
+            ],
+            "raw": [
+              5.0,
+              0.0
+            ],
+            "cells": [
+              5,
+              0
+            ],
+            "motion": [
+              -3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "rotate",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "rotate",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          }
+        ],
+        "blocked": [],
+        "selection": {
+          "rule": "motion-then-manifest",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "before_cells": [
+            0,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "label": "tap",
+              "code": 20,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 0,
+              "block_reasons": [],
+              "chosen": true
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 1,
+              "block_reasons": [],
+              "chosen": false
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+        },
+        "ready": true
+      }
+    },
+    {
+      "path": "/refresh/evaluate",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": 2
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "rule": "motion-then-manifest",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 0,
+            "code": 20,
+            "before_cells": [
+              0,
+              0
+            ]
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 1,
+            "code": 10,
+            "before_cells": [
+              8,
+              0
+            ]
+          }
+        ],
+        "minimum": 1,
+        "windows": {
+          "unique": 4,
+          "included": 4,
+          "conflict_identities": 0,
+          "repeated": 6,
+          "rejected": 0,
+          "station_filtered": 0
+        },
+        "coverage": [
+          {
+            "label": "tap",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "tap",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          }
+        ],
+        "missing": [],
+        "conflicts": [],
+        "rejected": [],
+        "unregistered_labels": [],
+        "extra_stations": [],
+        "candidates": [
+          {
+            "label": "tap",
+            "code": 20,
+            "manifest_order": 0,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "raw": [
+              3.0,
+              0.0
+            ],
+            "cells": [
+              3,
+              0
+            ],
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "tap",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "tap",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          },
+          {
+            "label": "rotate",
+            "code": 10,
+            "manifest_order": 1,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              8,
+              0
+            ],
+            "raw": [
+              5.0,
+              0.0
+            ],
+            "cells": [
+              5,
+              0
+            ],
+            "motion": [
+              -3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "rotate",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "rotate",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          }
+        ],
+        "blocked": [],
+        "selection": {
+          "rule": "motion-then-manifest",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "before_cells": [
+            0,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "label": "tap",
+              "code": 20,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 0,
+              "block_reasons": [],
+              "chosen": true
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 1,
+              "block_reasons": [],
+              "chosen": false
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+        },
+        "ready": true
+      }
+    },
+    {
+      "path": "/refresh/evaluate",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "chunk": 64
+      },
+      "status": 200,
+      "response": {
+        "cycle": "field-cycle-855",
+        "rule": "motion-then-manifest",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 0,
+            "code": 20,
+            "before_cells": [
+              0,
+              0
+            ]
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 1,
+            "code": 10,
+            "before_cells": [
+              8,
+              0
+            ]
+          }
+        ],
+        "minimum": 1,
+        "windows": {
+          "unique": 4,
+          "included": 4,
+          "conflict_identities": 0,
+          "repeated": 6,
+          "rejected": 0,
+          "station_filtered": 0
+        },
+        "coverage": [
+          {
+            "label": "tap",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "tap",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          }
+        ],
+        "missing": [],
+        "conflicts": [],
+        "rejected": [],
+        "unregistered_labels": [],
+        "extra_stations": [],
+        "candidates": [
+          {
+            "label": "tap",
+            "code": 20,
+            "manifest_order": 0,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "raw": [
+              3.0,
+              0.0
+            ],
+            "cells": [
+              3,
+              0
+            ],
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "tap",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "tap",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          },
+          {
+            "label": "rotate",
+            "code": 10,
+            "manifest_order": 1,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              8,
+              0
+            ],
+            "raw": [
+              5.0,
+              0.0
+            ],
+            "cells": [
+              5,
+              0
+            ],
+            "motion": [
+              -3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "rotate",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "rotate",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          }
+        ],
+        "blocked": [],
+        "selection": {
+          "rule": "motion-then-manifest",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "before_cells": [
+            0,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "label": "tap",
+              "code": 20,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 0,
+              "block_reasons": [],
+              "chosen": true
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 1,
+              "block_reasons": [],
+              "chosen": false
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+        },
+        "ready": true
+      }
+    },
+    {
+      "path": "/refresh/plan",
+      "payload": {
+        "book": "field-original-855",
+        "grid": {
+          "step": [
+            1,
+            1
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "device": "wrist-field-855",
+        "rule": "motion-then-manifest",
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "captures": [
+          {
+            "serial": "spin-4",
+            "station": "B",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              6.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "A",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "take-7",
+            "station": "B",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          }
+        ],
+        "chunk": 1
+      },
+      "status": 200,
+      "response": {
+        "cycle": "maintenance",
+        "rule": "motion-then-manifest",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 0,
+            "code": null,
+            "before_cells": null
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 1,
+            "code": null,
+            "before_cells": null
+          }
+        ],
+        "minimum": 1,
+        "windows": {
+          "unique": 4,
+          "included": 4,
+          "conflict_identities": 0,
+          "repeated": 0,
+          "rejected": 0,
+          "station_filtered": 0
+        },
+        "coverage": [
+          {
+            "label": "tap",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "tap",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          }
+        ],
+        "missing": [],
+        "conflicts": [],
+        "rejected": [],
+        "unregistered_labels": [],
+        "extra_stations": [],
+        "candidates": [
+          {
+            "label": "tap",
+            "code": 20,
+            "manifest_order": 0,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "raw": [
+              3.0,
+              0.0
+            ],
+            "cells": [
+              3,
+              0
+            ],
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "tap",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "tap",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          },
+          {
+            "label": "rotate",
+            "code": 10,
+            "manifest_order": 1,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              8,
+              0
+            ],
+            "raw": [
+              5.0,
+              0.0
+            ],
+            "cells": [
+              5,
+              0
+            ],
+            "motion": [
+              -3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "rotate",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "rotate",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          }
+        ],
+        "blocked": [],
+        "selection": {
+          "rule": "motion-then-manifest",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "before_cells": [
+            0,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "label": "tap",
+              "code": 20,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 0,
+              "block_reasons": [],
+              "chosen": true
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 1,
+              "block_reasons": [],
+              "chosen": false
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+        },
+        "ready": true
+      }
+    },
+    {
+      "path": "/refresh/register",
+      "payload": {
+        "cycle": "mirror-check-855",
+        "book": "field-original-855",
+        "grid": {
+          "step": [
+            1,
+            1
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "device": "wrist-field-855",
+        "rule": "motion-then-manifest",
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": {
+          "id": "mirror-check-855",
+          "book": "field-original-855",
+          "status": "registered",
+          "spec": {
+            "book": "field-original-855",
+            "cycle": "mirror-check-855",
+            "device": "wrist-field-855",
+            "gestures": [
+              {
+                "before_cells": [
+                  0,
+                  0
+                ],
+                "code": 20,
+                "label": "tap",
+                "order": 0,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "before_cells": [
+                  8,
+                  0
+                ],
+                "code": 10,
+                "label": "rotate",
+                "order": 1,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "minimum": 1,
+            "rule": "motion-then-manifest",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          "created_at": "2026-12-10 04:12:32",
+          "chosen_label": null,
+          "chosen_code": null,
+          "selection": null,
+          "new_book": null,
+          "package": null,
+          "flashed_at": null
+        },
+        "evaluation": {
+          "cycle": "mirror-check-855",
+          "rule": "motion-then-manifest",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "stations": [
+            "A",
+            "B"
+          ],
+          "gestures": [
+            {
+              "label": "tap",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 0,
+              "code": 20,
+              "before_cells": [
+                0,
+                0
+              ]
+            },
+            {
+              "label": "rotate",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 1,
+              "code": 10,
+              "before_cells": [
+                8,
+                0
+              ]
+            }
+          ],
+          "minimum": 1,
+          "windows": {
+            "unique": 0,
+            "included": 0,
+            "conflict_identities": 0,
+            "repeated": 0,
+            "rejected": 0,
+            "station_filtered": 0
+          },
+          "coverage": [
+            {
+              "label": "tap",
+              "station": "A",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "rotate",
+              "station": "A",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "rotate",
+              "station": "B",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            }
+          ],
+          "missing": [
+            {
+              "label": "tap",
+              "station": "A",
+              "additional": 1
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "additional": 1
+            },
+            {
+              "label": "rotate",
+              "station": "A",
+              "additional": 1
+            },
+            {
+              "label": "rotate",
+              "station": "B",
+              "additional": 1
+            }
+          ],
+          "conflicts": [],
+          "rejected": [],
+          "unregistered_labels": [],
+          "extra_stations": [],
+          "candidates": [
+            {
+              "label": "tap",
+              "code": 20,
+              "manifest_order": 0,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                0,
+                0
+              ],
+              "raw": null,
+              "cells": null,
+              "motion": null,
+              "motion_l1": null,
+              "motion_squared": null,
+              "used": 0,
+              "dropped": 0,
+              "mass": 0.0,
+              "station_mass": {},
+              "residual_rms": null,
+              "coverage": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                }
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": [],
+              "eligible": false,
+              "block_reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ]
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "manifest_order": 1,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                8,
+                0
+              ],
+              "raw": null,
+              "cells": null,
+              "motion": null,
+              "motion_l1": null,
+              "motion_squared": null,
+              "used": 0,
+              "dropped": 0,
+              "mass": 0.0,
+              "station_mass": {},
+              "residual_rms": null,
+              "coverage": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                }
+              ],
+              "missing": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": [],
+              "eligible": false,
+              "block_reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ]
+            }
+          ],
+          "blocked": [
+            {
+              "label": "tap",
+              "code": 20,
+              "reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": []
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ],
+              "missing": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": []
+            }
+          ],
+          "selection": {
+            "rule": "motion-then-manifest",
+            "chosen_label": null,
+            "chosen_code": null,
+            "ranking": [
+              {
+                "label": "tap",
+                "code": 20,
+                "eligible": false,
+                "motion_l1": null,
+                "motion_squared": null,
+                "manifest_order": 0,
+                "block_reasons": [
+                  "missing-station-coverage",
+                  "no-valid-vector"
+                ]
+              },
+              {
+                "label": "rotate",
+                "code": 10,
+                "eligible": false,
+                "motion_l1": null,
+                "motion_squared": null,
+                "manifest_order": 1,
+                "block_reasons": [
+                  "missing-station-coverage",
+                  "no-valid-vector"
+                ]
+              }
+            ],
+            "rationale": "no candidate has valid coverage from every required station"
+          },
+          "ready": false
+        },
+        "writes": 0
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "mirror-check-855",
+        "chunk": "mirror",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "take-7",
+            "station": "B",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "A",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "B",
+            "label": "mirror",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              6.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "mirror-check-855",
+        "chunk": "mirror",
+        "received": 4,
+        "added": 4,
+        "repeated": 0,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 4
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "mirror-check-855",
+        "chunk": "mirror-resend",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "take-7",
+            "station": "B",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "A",
+            "label": "rotate",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "spin-4",
+            "station": "B",
+            "label": "mirror",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              6.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "mirror-check-855",
+        "chunk": "mirror-resend",
+        "received": 4,
+        "added": 0,
+        "repeated": 4,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 4
+      }
+    },
+    {
+      "path": "/refresh/evaluate",
+      "payload": {
+        "cycle": "mirror-check-855"
+      },
+      "status": 200,
+      "response": {
+        "cycle": "mirror-check-855",
+        "rule": "motion-then-manifest",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 0,
+            "code": 20,
+            "before_cells": [
+              0,
+              0
+            ]
+          },
+          {
+            "label": "rotate",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 1,
+            "code": 10,
+            "before_cells": [
+              8,
+              0
+            ]
+          }
+        ],
+        "minimum": 1,
+        "windows": {
+          "unique": 4,
+          "included": 4,
+          "conflict_identities": 0,
+          "repeated": 4,
+          "rejected": 0,
+          "station_filtered": 0
+        },
+        "coverage": [
+          {
+            "label": "tap",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "tap",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "A",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          },
+          {
+            "label": "rotate",
+            "station": "B",
+            "count": 0,
+            "masked": 0,
+            "mass": 0.0,
+            "required": true,
+            "covered": false
+          }
+        ],
+        "missing": [
+          {
+            "label": "rotate",
+            "station": "B",
+            "additional": 1
+          }
+        ],
+        "conflicts": [],
+        "rejected": [],
+        "unregistered_labels": [
+          "mirror"
+        ],
+        "extra_stations": [],
+        "candidates": [
+          {
+            "label": "tap",
+            "code": 20,
+            "manifest_order": 0,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "raw": [
+              3.0,
+              0.0
+            ],
+            "cells": [
+              3,
+              0
+            ],
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "motion_squared": 9,
+            "used": 2,
+            "dropped": 0,
+            "mass": 2.0,
+            "station_mass": {
+              "A": 1.0,
+              "B": 1.0
+            },
+            "residual_rms": 1.0,
+            "coverage": [
+              {
+                "label": "tap",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "tap",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "eligible": true,
+            "block_reasons": []
+          },
+          {
+            "label": "rotate",
+            "code": 10,
+            "manifest_order": 1,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              8,
+              0
+            ],
+            "raw": [
+              4.0,
+              0.0
+            ],
+            "cells": [
+              4,
+              0
+            ],
+            "motion": [
+              -4,
+              0
+            ],
+            "motion_l1": 4,
+            "motion_squared": 16,
+            "used": 1,
+            "dropped": 0,
+            "mass": 1.0,
+            "station_mass": {
+              "A": 1.0
+            },
+            "residual_rms": 0.0,
+            "coverage": [
+              {
+                "label": "rotate",
+                "station": "A",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              },
+              {
+                "label": "rotate",
+                "station": "B",
+                "count": 0,
+                "masked": 0,
+                "mass": 0.0,
+                "required": true,
+                "covered": false
+              }
+            ],
+            "missing": [
+              {
+                "label": "rotate",
+                "station": "B",
+                "additional": 1
+              }
+            ],
+            "conflicts": [],
+            "eligible": false,
+            "block_reasons": [
+              "missing-station-coverage"
+            ]
+          }
+        ],
+        "blocked": [
+          {
+            "label": "rotate",
+            "code": 10,
+            "reasons": [
+              "missing-station-coverage"
+            ],
+            "missing": [
+              {
+                "label": "rotate",
+                "station": "B",
+                "additional": 1
+              }
+            ],
+            "conflicts": []
+          }
+        ],
+        "selection": {
+          "rule": "motion-then-manifest",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "before_cells": [
+            0,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "label": "tap",
+              "code": 20,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 0,
+              "block_reasons": [],
+              "chosen": true
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "eligible": false,
+              "motion_l1": 4,
+              "motion_squared": 16,
+              "manifest_order": 1,
+              "block_reasons": [
+                "missing-station-coverage"
+              ],
+              "chosen": false
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+        },
+        "ready": true
+      }
+    },
+    {
+      "path": "/refresh/register",
+      "payload": {
+        "cycle": "conflict-check-855",
+        "book": "field-original-855",
+        "grid": {
+          "step": [
+            1,
+            1
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "device": "wrist-field-855",
+        "rule": "motion-then-manifest",
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": {
+          "id": "conflict-check-855",
+          "book": "field-original-855",
+          "status": "registered",
+          "spec": {
+            "book": "field-original-855",
+            "cycle": "conflict-check-855",
+            "device": "wrist-field-855",
+            "gestures": [
+              {
+                "before_cells": [
+                  0,
+                  0
+                ],
+                "code": 20,
+                "label": "tap",
+                "order": 0,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "minimum": 1,
+            "rule": "motion-then-manifest",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          "created_at": "2026-12-10 04:12:32",
+          "chosen_label": null,
+          "chosen_code": null,
+          "selection": null,
+          "new_book": null,
+          "package": null,
+          "flashed_at": null
+        },
+        "evaluation": {
+          "cycle": "conflict-check-855",
+          "rule": "motion-then-manifest",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "stations": [
+            "A",
+            "B"
+          ],
+          "gestures": [
+            {
+              "label": "tap",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 0,
+              "code": 20,
+              "before_cells": [
+                0,
+                0
+              ]
+            }
+          ],
+          "minimum": 1,
+          "windows": {
+            "unique": 0,
+            "included": 0,
+            "conflict_identities": 0,
+            "repeated": 0,
+            "rejected": 0,
+            "station_filtered": 0
+          },
+          "coverage": [
+            {
+              "label": "tap",
+              "station": "A",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            }
+          ],
+          "missing": [
+            {
+              "label": "tap",
+              "station": "A",
+              "additional": 1
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "additional": 1
+            }
+          ],
+          "conflicts": [],
+          "rejected": [],
+          "unregistered_labels": [],
+          "extra_stations": [],
+          "candidates": [
+            {
+              "label": "tap",
+              "code": 20,
+              "manifest_order": 0,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                0,
+                0
+              ],
+              "raw": null,
+              "cells": null,
+              "motion": null,
+              "motion_l1": null,
+              "motion_squared": null,
+              "used": 0,
+              "dropped": 0,
+              "mass": 0.0,
+              "station_mass": {},
+              "residual_rms": null,
+              "coverage": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                }
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": [],
+              "eligible": false,
+              "block_reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ]
+            }
+          ],
+          "blocked": [
+            {
+              "label": "tap",
+              "code": 20,
+              "reasons": [
+                "missing-station-coverage",
+                "no-valid-vector"
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "additional": 1
+                }
+              ],
+              "conflicts": []
+            }
+          ],
+          "selection": {
+            "rule": "motion-then-manifest",
+            "chosen_label": null,
+            "chosen_code": null,
+            "ranking": [
+              {
+                "label": "tap",
+                "code": 20,
+                "eligible": false,
+                "motion_l1": null,
+                "motion_squared": null,
+                "manifest_order": 0,
+                "block_reasons": [
+                  "missing-station-coverage",
+                  "no-valid-vector"
+                ]
+              }
+            ],
+            "rationale": "no candidate has valid coverage from every required station"
+          },
+          "ready": false
+        },
+        "writes": 0
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "conflict-check-855",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              2.0,
+              0.0
+            ]
+          },
+          {
+            "serial": "take-7",
+            "station": "B",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              4.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "conflict-check-855",
+        "chunk": null,
+        "received": 2,
+        "added": 2,
+        "repeated": 0,
+        "station_filtered": 0,
+        "conflicts": [],
+        "rejected": [],
+        "windows": 2
+      }
+    },
+    {
+      "path": "/refresh/ingest",
+      "payload": {
+        "cycle": "conflict-check-855",
+        "captures": [
+          {
+            "serial": "take-7",
+            "station": "A",
+            "label": "tap",
+            "mass": 1.0,
+            "active": true,
+            "axes": [
+              9,
+              0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "cycle": "conflict-check-855",
+        "chunk": null,
+        "received": 1,
+        "added": 0,
+        "repeated": 0,
+        "station_filtered": 0,
+        "conflicts": [
+          {
+            "station": "A",
+            "serial": "take-7",
+            "label": "tap",
+            "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content"
+          }
+        ],
+        "rejected": [],
+        "windows": 2
+      }
+    },
+    {
+      "path": "/refresh/evaluate",
+      "payload": {
+        "cycle": "conflict-check-855"
+      },
+      "status": 200,
+      "response": {
+        "cycle": "conflict-check-855",
+        "rule": "motion-then-manifest",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "stations": [
+          "A",
+          "B"
+        ],
+        "gestures": [
+          {
+            "label": "tap",
+            "stations": [
+              "A",
+              "B"
+            ],
+            "order": 0,
+            "code": 20,
+            "before_cells": [
+              0,
+              0
+            ]
+          }
+        ],
+        "minimum": 1,
+        "windows": {
+          "unique": 2,
+          "included": 1,
+          "conflict_identities": 1,
+          "repeated": 0,
+          "rejected": 0,
+          "station_filtered": 0
+        },
+        "coverage": [
+          {
+            "label": "tap",
+            "station": "A",
+            "count": 0,
+            "masked": 0,
+            "mass": 0.0,
+            "required": true,
+            "covered": false
+          },
+          {
+            "label": "tap",
+            "station": "B",
+            "count": 1,
+            "masked": 0,
+            "mass": 1.0,
+            "required": true,
+            "covered": true
+          }
+        ],
+        "missing": [
+          {
+            "label": "tap",
+            "station": "A",
+            "additional": 1
+          }
+        ],
+        "conflicts": [
+          {
+            "chunk": null,
+            "incoming": {
+              "active": true,
+              "axes": [
+                9.0,
+                0.0
+              ],
+              "label": "tap",
+              "mass": 1.0,
+              "serial": "take-7",
+              "station": "A"
+            },
+            "label": "tap",
+            "position": 1,
+            "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content",
+            "serial": "take-7",
+            "station": "A",
+            "stored": {
+              "active": true,
+              "axes": [
+                2.0,
+                0.0
+              ],
+              "label": "tap",
+              "mass": 1.0,
+              "serial": "take-7",
+              "station": "A"
+            }
+          }
+        ],
+        "rejected": [],
+        "unregistered_labels": [],
+        "extra_stations": [],
+        "candidates": [
+          {
+            "label": "tap",
+            "code": 20,
+            "manifest_order": 0,
+            "required_stations": [
+              "A",
+              "B"
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "raw": [
+              4.0,
+              0.0
+            ],
+            "cells": [
+              4,
+              0
+            ],
+            "motion": [
+              4,
+              0
+            ],
+            "motion_l1": 4,
+            "motion_squared": 16,
+            "used": 1,
+            "dropped": 0,
+            "mass": 1.0,
+            "station_mass": {
+              "B": 1.0
+            },
+            "residual_rms": 0.0,
+            "coverage": [
+              {
+                "label": "tap",
+                "station": "A",
+                "count": 0,
+                "masked": 0,
+                "mass": 0.0,
+                "required": true,
+                "covered": false
+              },
+              {
+                "label": "tap",
+                "station": "B",
+                "count": 1,
+                "masked": 0,
+                "mass": 1.0,
+                "required": true,
+                "covered": true
+              }
+            ],
+            "missing": [
+              {
+                "label": "tap",
+                "station": "A",
+                "additional": 1
+              }
+            ],
+            "conflicts": [
+              {
+                "chunk": null,
+                "incoming": {
+                  "active": true,
+                  "axes": [
+                    9.0,
+                    0.0
+                  ],
+                  "label": "tap",
+                  "mass": 1.0,
+                  "serial": "take-7",
+                  "station": "A"
+                },
+                "label": "tap",
+                "position": 1,
+                "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content",
+                "serial": "take-7",
+                "station": "A",
+                "stored": {
+                  "active": true,
+                  "axes": [
+                    2.0,
+                    0.0
+                  ],
+                  "label": "tap",
+                  "mass": 1.0,
+                  "serial": "take-7",
+                  "station": "A"
+                }
+              }
+            ],
+            "eligible": false,
+            "block_reasons": [
+              "window-conflict",
+              "missing-station-coverage"
+            ]
+          }
+        ],
+        "blocked": [
+          {
+            "label": "tap",
+            "code": 20,
+            "reasons": [
+              "window-conflict",
+              "missing-station-coverage"
+            ],
+            "missing": [
+              {
+                "label": "tap",
+                "station": "A",
+                "additional": 1
+              }
+            ],
+            "conflicts": [
+              {
+                "station": "A",
+                "serial": "take-7",
+                "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content"
+              }
+            ]
+          }
+        ],
+        "selection": {
+          "rule": "motion-then-manifest",
+          "chosen_label": null,
+          "chosen_code": null,
+          "ranking": [
+            {
+              "label": "tap",
+              "code": 20,
+              "eligible": false,
+              "motion_l1": 4,
+              "motion_squared": 16,
+              "manifest_order": 0,
+              "block_reasons": [
+                "window-conflict",
+                "missing-station-coverage"
+              ]
+            }
+          ],
+          "rationale": "no candidate has valid coverage from every required station"
+        },
+        "ready": false
+      }
+    },
+    {
+      "path": "/refresh/flash",
+      "payload": {
+        "cycle": "conflict-check-855",
+        "probes": []
+      },
+      "status": 400,
+      "response": {
+        "error": "no eligible refresh candidate; blocked: tap:window-conflict,missing-station-coverage"
+      }
+    },
+    {
+      "path": "/refresh/status",
+      "payload": {
+        "cycle": "conflict-check-855"
+      },
+      "status": 200,
+      "response": {
+        "cycle": {
+          "id": "conflict-check-855",
+          "book": "field-original-855",
+          "status": "registered",
+          "spec": {
+            "book": "field-original-855",
+            "cycle": "conflict-check-855",
+            "device": "wrist-field-855",
+            "gestures": [
+              {
+                "before_cells": [
+                  0,
+                  0
+                ],
+                "code": 20,
+                "label": "tap",
+                "order": 0,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "minimum": 1,
+            "rule": "motion-then-manifest",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          "created_at": "2026-12-10 04:12:32",
+          "chosen_label": null,
+          "chosen_code": null,
+          "selection": null,
+          "new_book": null,
+          "package": null,
+          "flashed_at": null
+        },
+        "evaluation": {
+          "cycle": "conflict-check-855",
+          "rule": "motion-then-manifest",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "stations": [
+            "A",
+            "B"
+          ],
+          "gestures": [
+            {
+              "label": "tap",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 0,
+              "code": 20,
+              "before_cells": [
+                0,
+                0
+              ]
+            }
+          ],
+          "minimum": 1,
+          "windows": {
+            "unique": 2,
+            "included": 1,
+            "conflict_identities": 1,
+            "repeated": 0,
+            "rejected": 0,
+            "station_filtered": 0
+          },
+          "coverage": [
+            {
+              "label": "tap",
+              "station": "A",
+              "count": 0,
+              "masked": 0,
+              "mass": 0.0,
+              "required": true,
+              "covered": false
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            }
+          ],
+          "missing": [
+            {
+              "label": "tap",
+              "station": "A",
+              "additional": 1
+            }
+          ],
+          "conflicts": [
+            {
+              "chunk": null,
+              "incoming": {
+                "active": true,
+                "axes": [
+                  9.0,
+                  0.0
+                ],
+                "label": "tap",
+                "mass": 1.0,
+                "serial": "take-7",
+                "station": "A"
+              },
+              "label": "tap",
+              "position": 1,
+              "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content",
+              "serial": "take-7",
+              "station": "A",
+              "stored": {
+                "active": true,
+                "axes": [
+                  2.0,
+                  0.0
+                ],
+                "label": "tap",
+                "mass": 1.0,
+                "serial": "take-7",
+                "station": "A"
+              }
+            }
+          ],
+          "rejected": [],
+          "unregistered_labels": [],
+          "extra_stations": [],
+          "candidates": [
+            {
+              "label": "tap",
+              "code": 20,
+              "manifest_order": 0,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                0,
+                0
+              ],
+              "raw": [
+                4.0,
+                0.0
+              ],
+              "cells": [
+                4,
+                0
+              ],
+              "motion": [
+                4,
+                0
+              ],
+              "motion_l1": 4,
+              "motion_squared": 16,
+              "used": 1,
+              "dropped": 0,
+              "mass": 1.0,
+              "station_mass": {
+                "B": 1.0
+              },
+              "residual_rms": 0.0,
+              "coverage": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "count": 0,
+                  "masked": 0,
+                  "mass": 0.0,
+                  "required": true,
+                  "covered": false
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                }
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                }
+              ],
+              "conflicts": [
+                {
+                  "chunk": null,
+                  "incoming": {
+                    "active": true,
+                    "axes": [
+                      9.0,
+                      0.0
+                    ],
+                    "label": "tap",
+                    "mass": 1.0,
+                    "serial": "take-7",
+                    "station": "A"
+                  },
+                  "label": "tap",
+                  "position": 1,
+                  "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content",
+                  "serial": "take-7",
+                  "station": "A",
+                  "stored": {
+                    "active": true,
+                    "axes": [
+                      2.0,
+                      0.0
+                    ],
+                    "label": "tap",
+                    "mass": 1.0,
+                    "serial": "take-7",
+                    "station": "A"
+                  }
+                }
+              ],
+              "eligible": false,
+              "block_reasons": [
+                "window-conflict",
+                "missing-station-coverage"
+              ]
+            }
+          ],
+          "blocked": [
+            {
+              "label": "tap",
+              "code": 20,
+              "reasons": [
+                "window-conflict",
+                "missing-station-coverage"
+              ],
+              "missing": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "additional": 1
+                }
+              ],
+              "conflicts": [
+                {
+                  "station": "A",
+                  "serial": "take-7",
+                  "problem": "conflicting window A/take-7 for label tap: same station and local serial carries different content"
+                }
+              ]
+            }
+          ],
+          "selection": {
+            "rule": "motion-then-manifest",
+            "chosen_label": null,
+            "chosen_code": null,
+            "ranking": [
+              {
+                "label": "tap",
+                "code": 20,
+                "eligible": false,
+                "motion_l1": 4,
+                "motion_squared": 16,
+                "manifest_order": 0,
+                "block_reasons": [
+                  "window-conflict",
+                  "missing-station-coverage"
+                ]
+              }
+            ],
+            "rationale": "no candidate has valid coverage from every required station"
+          },
+          "ready": false
+        },
+        "writes": 0
+      }
+    },
+    {
+      "path": "/refresh/flash",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "probes": [
+          {
+            "clip": "safety-tap-(0,0)",
+            "label": "tap",
+            "axes": [
+              0,
+              0
+            ]
+          },
+          {
+            "clip": "safety-rotate-(8,0)",
+            "label": "rotate",
+            "axes": [
+              8,
+              0
+            ]
+          }
+        ],
+        "safety": [
+          "tap",
+          "rotate"
+        ],
+        "minimum": 1
+      },
+      "status": 200,
+      "response": {
+        "status": "issued",
+        "cycle": "field-cycle-855",
+        "replayed": false,
+        "rule": "motion-then-manifest",
+        "decided_by": "rule",
+        "selection": {
+          "rule": "motion-then-manifest",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "before_cells": [
+            0,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "label": "tap",
+              "code": 20,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 0,
+              "block_reasons": [],
+              "chosen": true
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "eligible": true,
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "manifest_order": 1,
+              "block_reasons": [],
+              "chosen": false
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+        },
+        "chosen": {
+          "label": "tap",
+          "code": 20,
+          "before_cells": [
+            0,
+            0
+          ],
+          "cells": [
+            3,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3
+        },
+        "original_book": "field-original-855",
+        "book": {
+          "name": "refresh-field-cycle-855",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "slots": [
+            {
+              "code": 10,
+              "label": "rotate",
+              "cells": [
+                8,
+                0
+              ]
+            },
+            {
+              "code": 20,
+              "label": "tap",
+              "cells": [
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "inherited": {
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "slot_codes": [
+            10,
+            20
+          ]
+        },
+        "package": {
+          "device": "wrist-field-855",
+          "book": "refresh-field-cycle-855",
+          "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+          "calibration": {
+            "name": "refresh-field-cycle-855",
+            "grid": {
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ],
+              "bits": 8
+            },
+            "weights": [
+              1.0,
+              1.0
+            ],
+            "slots": [
+              {
+                "code": 10,
+                "label": "rotate",
+                "cells": [
+                  8,
+                  0
+                ]
+              },
+              {
+                "code": 20,
+                "label": "tap",
+                "cells": [
+                  3,
+                  0
+                ]
+              }
+            ]
+          },
+          "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387"
+        },
+        "report": {
+          "book": "refresh-field-cycle-855",
+          "accuracy": 1.0,
+          "recall": {
+            "rotate": 1.0,
+            "tap": 1.0
+          },
+          "accepted": true,
+          "margin_mean": 40.0,
+          "probes": [
+            {
+              "clip": "safety-tap-(0,0)",
+              "expected": "tap",
+              "actual": "tap",
+              "code": 20
+            },
+            {
+              "clip": "safety-rotate-(8,0)",
+              "expected": "rotate",
+              "actual": "rotate",
+              "code": 10
+            }
+          ],
+          "confusions": {
+            "tap": {
+              "tap": 1
+            },
+            "rotate": {
+              "rotate": 1
+            }
+          },
+          "safety_failures": [],
+          "safety_missing": []
+        }
+      }
+    },
+    {
+      "path": "/books/delta",
+      "payload": {
+        "before": "field-original-855",
+        "after": "refresh-field-cycle-855"
+      },
+      "status": 200,
+      "response": {
+        "before": "field-original-855",
+        "after": "refresh-field-cycle-855",
+        "changes": [
+          {
+            "code": 20,
+            "before": {
+              "code": 20,
+              "label": "tap",
+              "cells": [
+                0,
+                0
+              ]
+            },
+            "after": {
+              "code": 20,
+              "label": "tap",
+              "cells": [
+                3,
+                0
+              ]
+            },
+            "motion": [
+              3.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/refresh/flash",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "probes": [
+          {
+            "clip": "safety-tap-(0,0)",
+            "label": "tap",
+            "axes": [
+              0,
+              0
+            ]
+          },
+          {
+            "clip": "safety-rotate-(8,0)",
+            "label": "rotate",
+            "axes": [
+              8,
+              0
+            ]
+          }
+        ],
+        "safety": [
+          "tap",
+          "rotate"
+        ],
+        "minimum": 1
+      },
+      "status": 200,
+      "response": {
+        "status": "issued",
+        "cycle": "field-cycle-855",
+        "replayed": true,
+        "rule": "motion-then-manifest",
+        "decided_by": "ledger",
+        "selection": {
+          "before_cells": [
+            0,
+            0
+          ],
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "chosen_code": 20,
+          "chosen_label": "tap",
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "block_reasons": [],
+              "chosen": true,
+              "code": 20,
+              "eligible": true,
+              "label": "tap",
+              "manifest_order": 0,
+              "motion_l1": 3,
+              "motion_squared": 9
+            },
+            {
+              "block_reasons": [],
+              "chosen": false,
+              "code": 10,
+              "eligible": true,
+              "label": "rotate",
+              "manifest_order": 1,
+              "motion_l1": 3,
+              "motion_squared": 9
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label",
+          "rule": "motion-then-manifest"
+        },
+        "chosen": {
+          "label": "tap",
+          "code": 20,
+          "before_cells": [
+            0,
+            0
+          ],
+          "cells": [
+            3,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3
+        },
+        "original_book": "field-original-855",
+        "book": {
+          "name": "refresh-field-cycle-855",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "slots": [
+            {
+              "code": 10,
+              "label": "rotate",
+              "cells": [
+                8,
+                0
+              ]
+            },
+            {
+              "code": 20,
+              "label": "tap",
+              "cells": [
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "inherited": {
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "slot_codes": [
+            10,
+            20
+          ]
+        },
+        "package": {
+          "book": "refresh-field-cycle-855",
+          "calibration": {
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "name": "refresh-field-cycle-855",
+            "slots": [
+              {
+                "cells": [
+                  8,
+                  0
+                ],
+                "code": 10,
+                "label": "rotate"
+              },
+              {
+                "cells": [
+                  3,
+                  0
+                ],
+                "code": 20,
+                "label": "tap"
+              }
+            ],
+            "weights": [
+              1.0,
+              1.0
+            ]
+          },
+          "device": "wrist-field-855",
+          "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+          "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387"
+        },
+        "report": {
+          "accepted": true,
+          "accuracy": 1.0,
+          "book": "refresh-field-cycle-855",
+          "confusions": {
+            "rotate": {
+              "rotate": 1
+            },
+            "tap": {
+              "tap": 1
+            }
+          },
+          "margin_mean": 40.0,
+          "probes": [
+            {
+              "actual": "tap",
+              "clip": "safety-tap-(0,0)",
+              "code": 20,
+              "expected": "tap"
+            },
+            {
+              "actual": "rotate",
+              "clip": "safety-rotate-(8,0)",
+              "code": 10,
+              "expected": "rotate"
+            }
+          ],
+          "recall": {
+            "rotate": 1.0,
+            "tap": 1.0
+          },
+          "safety_failures": [],
+          "safety_missing": []
+        }
+      }
+    },
+    {
+      "path": "/refresh/status",
+      "payload": {
+        "cycle": "field-cycle-855"
+      },
+      "status": 200,
+      "response": {
+        "cycle": {
+          "id": "field-cycle-855",
+          "book": "field-original-855",
+          "status": "flashed",
+          "spec": {
+            "book": "field-original-855",
+            "cycle": "field-cycle-855",
+            "device": "wrist-field-855",
+            "gestures": [
+              {
+                "before_cells": [
+                  0,
+                  0
+                ],
+                "code": 20,
+                "label": "tap",
+                "order": 0,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "before_cells": [
+                  8,
+                  0
+                ],
+                "code": 10,
+                "label": "rotate",
+                "order": 1,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "minimum": 1,
+            "rule": "motion-then-manifest",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          "created_at": "2026-12-10 04:12:32",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "selection": {
+            "before_cells": [
+              0,
+              0
+            ],
+            "chosen_cells": [
+              3,
+              0
+            ],
+            "chosen_code": 20,
+            "chosen_label": "tap",
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "ranking": [
+              {
+                "block_reasons": [],
+                "chosen": true,
+                "code": 20,
+                "eligible": true,
+                "label": "tap",
+                "manifest_order": 0,
+                "motion_l1": 3,
+                "motion_squared": 9
+              },
+              {
+                "block_reasons": [],
+                "chosen": false,
+                "code": 10,
+                "eligible": true,
+                "label": "rotate",
+                "manifest_order": 1,
+                "motion_l1": 3,
+                "motion_squared": 9
+              }
+            ],
+            "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label",
+            "rule": "motion-then-manifest"
+          },
+          "new_book": "refresh-field-cycle-855",
+          "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+          "flashed_at": "2026-12-10 04:12:32"
+        },
+        "evaluation": {
+          "cycle": "field-cycle-855",
+          "rule": "motion-then-manifest",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "stations": [
+            "A",
+            "B"
+          ],
+          "gestures": [
+            {
+              "label": "tap",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 0,
+              "code": 20,
+              "before_cells": [
+                0,
+                0
+              ]
+            },
+            {
+              "label": "rotate",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 1,
+              "code": 10,
+              "before_cells": [
+                8,
+                0
+              ]
+            }
+          ],
+          "minimum": 1,
+          "windows": {
+            "unique": 4,
+            "included": 4,
+            "conflict_identities": 0,
+            "repeated": 6,
+            "rejected": 0,
+            "station_filtered": 0
+          },
+          "coverage": [
+            {
+              "label": "tap",
+              "station": "A",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            },
+            {
+              "label": "rotate",
+              "station": "A",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            },
+            {
+              "label": "rotate",
+              "station": "B",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            }
+          ],
+          "missing": [],
+          "conflicts": [],
+          "rejected": [],
+          "unregistered_labels": [],
+          "extra_stations": [],
+          "candidates": [
+            {
+              "label": "tap",
+              "code": 20,
+              "manifest_order": 0,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                0,
+                0
+              ],
+              "raw": [
+                3.0,
+                0.0
+              ],
+              "cells": [
+                3,
+                0
+              ],
+              "motion": [
+                3,
+                0
+              ],
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "used": 2,
+              "dropped": 0,
+              "mass": 2.0,
+              "station_mass": {
+                "A": 1.0,
+                "B": 1.0
+              },
+              "residual_rms": 1.0,
+              "coverage": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                }
+              ],
+              "missing": [],
+              "conflicts": [],
+              "eligible": true,
+              "block_reasons": []
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "manifest_order": 1,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                8,
+                0
+              ],
+              "raw": [
+                5.0,
+                0.0
+              ],
+              "cells": [
+                5,
+                0
+              ],
+              "motion": [
+                -3,
+                0
+              ],
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "used": 2,
+              "dropped": 0,
+              "mass": 2.0,
+              "station_mass": {
+                "A": 1.0,
+                "B": 1.0
+              },
+              "residual_rms": 1.0,
+              "coverage": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                }
+              ],
+              "missing": [],
+              "conflicts": [],
+              "eligible": true,
+              "block_reasons": []
+            }
+          ],
+          "blocked": [],
+          "selection": {
+            "rule": "motion-then-manifest",
+            "chosen_label": "tap",
+            "chosen_code": 20,
+            "chosen_cells": [
+              3,
+              0
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "ranking": [
+              {
+                "label": "tap",
+                "code": 20,
+                "eligible": true,
+                "motion_l1": 3,
+                "motion_squared": 9,
+                "manifest_order": 0,
+                "block_reasons": [],
+                "chosen": true
+              },
+              {
+                "label": "rotate",
+                "code": 10,
+                "eligible": true,
+                "motion_l1": 3,
+                "motion_squared": 9,
+                "manifest_order": 1,
+                "block_reasons": [],
+                "chosen": false
+              }
+            ],
+            "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+          },
+          "ready": true
+        },
+        "writes": 1
+      }
+    },
+    {
+      "path": "/packages/test",
+      "payload": {
+        "name": "field-original-855",
+        "probes": [
+          {
+            "clip": "edge-(4,0)",
+            "label": "tap",
+            "axes": [
+              4,
+              0
+            ]
+          },
+          {
+            "clip": "edge-(3,0)",
+            "label": "tap",
+            "axes": [
+              3,
+              0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "book": "field-original-855",
+        "accuracy": 0.5,
+        "recall": {
+          "tap": 0.5
+        },
+        "accepted": true,
+        "margin_mean": 8.0,
+        "probes": [
+          {
+            "clip": "edge-(4,0)",
+            "expected": "tap",
+            "actual": "rotate",
+            "code": 10
+          },
+          {
+            "clip": "edge-(3,0)",
+            "expected": "tap",
+            "actual": "tap",
+            "code": 20
+          }
+        ],
+        "confusions": {
+          "tap": {
+            "rotate": 1,
+            "tap": 1
+          }
+        },
+        "safety_failures": [],
+        "safety_missing": []
+      }
+    },
+    {
+      "path": "/packages/test",
+      "payload": {
+        "name": "refresh-field-cycle-855",
+        "probes": [
+          {
+            "clip": "edge-(4,0)",
+            "label": "tap",
+            "axes": [
+              4,
+              0
+            ]
+          },
+          {
+            "clip": "edge-(3,0)",
+            "label": "tap",
+            "axes": [
+              3,
+              0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "book": "refresh-field-cycle-855",
+        "accuracy": 1.0,
+        "recall": {
+          "tap": 1.0
+        },
+        "accepted": true,
+        "margin_mean": 20.0,
+        "probes": [
+          {
+            "clip": "edge-(4,0)",
+            "expected": "tap",
+            "actual": "tap",
+            "code": 20
+          },
+          {
+            "clip": "edge-(3,0)",
+            "expected": "tap",
+            "actual": "tap",
+            "code": 20
+          }
+        ],
+        "confusions": {
+          "tap": {
+            "tap": 2
+          }
+        },
+        "safety_failures": [],
+        "safety_missing": []
+      }
+    },
+    {
+      "path": "/recordings/capture",
+      "payload": {
+        "device": "wrist-field-855",
+        "sequence": 9001,
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "readings": [
+          {
+            "tick": 100,
+            "axes": [
+              4,
+              0
+            ]
+          },
+          {
+            "tick": 101,
+            "axes": [
+              3,
+              0
+            ]
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 9001,
+          "ticks": [
+            100,
+            101
+          ],
+          "codes": "1414"
+        },
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "captured_book": "refresh-field-cycle-855"
+      }
+    },
+    {
+      "path": "/recordings/read",
+      "payload": {
+        "device": "wrist-field-855",
+        "sequence": 9001
+      },
+      "status": 200,
+      "response": {
+        "device": "wrist-field-855",
+        "sequence": 9001,
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "binding": {
+          "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+          "device": "wrist-field-855",
+          "book": "refresh-field-cycle-855",
+          "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+          "decoder": "refresh-field-cycle-855",
+          "decoder_digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c"
+        },
+        "decoded_book": "refresh-field-cycle-855",
+        "decoded_digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "active_book": "field-original-855",
+        "epoch": 1,
+        "samples": [
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              3,
+              0
+            ],
+            "axes": [
+              3.0,
+              0.0
+            ],
+            "tick": 100
+          },
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              3,
+              0
+            ],
+            "axes": [
+              3.0,
+              0.0
+            ],
+            "tick": 101
+          }
+        ],
+        "summary": {
+          "count": 2,
+          "start": 100,
+          "end": 101,
+          "transitions": [],
+          "idle": 0,
+          "counts": {
+            "tap": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "/refresh/flash",
+      "payload": {
+        "cycle": "field-cycle-855",
+        "probes": []
+      },
+      "status": 200,
+      "response": {
+        "status": "issued",
+        "cycle": "field-cycle-855",
+        "replayed": true,
+        "rule": "motion-then-manifest",
+        "decided_by": "ledger",
+        "selection": {
+          "before_cells": [
+            0,
+            0
+          ],
+          "chosen_cells": [
+            3,
+            0
+          ],
+          "chosen_code": 20,
+          "chosen_label": "tap",
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3,
+          "ranking": [
+            {
+              "block_reasons": [],
+              "chosen": true,
+              "code": 20,
+              "eligible": true,
+              "label": "tap",
+              "manifest_order": 0,
+              "motion_l1": 3,
+              "motion_squared": 9
+            },
+            {
+              "block_reasons": [],
+              "chosen": false,
+              "code": 10,
+              "eligible": true,
+              "label": "rotate",
+              "manifest_order": 1,
+              "motion_l1": 3,
+              "motion_squared": 9
+            }
+          ],
+          "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label",
+          "rule": "motion-then-manifest"
+        },
+        "chosen": {
+          "label": "tap",
+          "code": 20,
+          "before_cells": [
+            0,
+            0
+          ],
+          "cells": [
+            3,
+            0
+          ],
+          "motion": [
+            3,
+            0
+          ],
+          "motion_l1": 3
+        },
+        "original_book": "field-original-855",
+        "book": {
+          "name": "refresh-field-cycle-855",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "slots": [
+            {
+              "code": 10,
+              "label": "rotate",
+              "cells": [
+                8,
+                0
+              ]
+            },
+            {
+              "code": 20,
+              "label": "tap",
+              "cells": [
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "inherited": {
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "slot_codes": [
+            10,
+            20
+          ]
+        },
+        "package": {
+          "book": "refresh-field-cycle-855",
+          "calibration": {
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "name": "refresh-field-cycle-855",
+            "slots": [
+              {
+                "cells": [
+                  8,
+                  0
+                ],
+                "code": 10,
+                "label": "rotate"
+              },
+              {
+                "cells": [
+                  3,
+                  0
+                ],
+                "code": 20,
+                "label": "tap"
+              }
+            ],
+            "weights": [
+              1.0,
+              1.0
+            ]
+          },
+          "device": "wrist-field-855",
+          "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+          "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387"
+        },
+        "report": {
+          "accepted": true,
+          "accuracy": 1.0,
+          "book": "refresh-field-cycle-855",
+          "confusions": {
+            "rotate": {
+              "rotate": 1
+            },
+            "tap": {
+              "tap": 1
+            }
+          },
+          "margin_mean": 40.0,
+          "probes": [
+            {
+              "actual": "tap",
+              "clip": "safety-tap-(0,0)",
+              "code": 20,
+              "expected": "tap"
+            },
+            {
+              "actual": "rotate",
+              "clip": "safety-rotate-(8,0)",
+              "code": 10,
+              "expected": "rotate"
+            }
+          ],
+          "recall": {
+            "rotate": 1.0,
+            "tap": 1.0
+          },
+          "safety_failures": [],
+          "safety_missing": []
+        }
+      }
+    },
+    {
+      "path": "/refresh/status",
+      "payload": {
+        "cycle": "field-cycle-855"
+      },
+      "status": 200,
+      "response": {
+        "cycle": {
+          "id": "field-cycle-855",
+          "book": "field-original-855",
+          "status": "flashed",
+          "spec": {
+            "book": "field-original-855",
+            "cycle": "field-cycle-855",
+            "device": "wrist-field-855",
+            "gestures": [
+              {
+                "before_cells": [
+                  0,
+                  0
+                ],
+                "code": 20,
+                "label": "tap",
+                "order": 0,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "before_cells": [
+                  8,
+                  0
+                ],
+                "code": 10,
+                "label": "rotate",
+                "order": 1,
+                "stations": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "grid": {
+              "bits": 8,
+              "step": [
+                1.0,
+                1.0
+              ],
+              "zero": [
+                0.0,
+                0.0
+              ]
+            },
+            "minimum": 1,
+            "rule": "motion-then-manifest",
+            "stations": [
+              "A",
+              "B"
+            ]
+          },
+          "created_at": "2026-12-10 04:12:32",
+          "chosen_label": "tap",
+          "chosen_code": 20,
+          "selection": {
+            "before_cells": [
+              0,
+              0
+            ],
+            "chosen_cells": [
+              3,
+              0
+            ],
+            "chosen_code": 20,
+            "chosen_label": "tap",
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "ranking": [
+              {
+                "block_reasons": [],
+                "chosen": true,
+                "code": 20,
+                "eligible": true,
+                "label": "tap",
+                "manifest_order": 0,
+                "motion_l1": 3,
+                "motion_squared": 9
+              },
+              {
+                "block_reasons": [],
+                "chosen": false,
+                "code": 10,
+                "eligible": true,
+                "label": "rotate",
+                "manifest_order": 1,
+                "motion_l1": 3,
+                "motion_squared": 9
+              }
+            ],
+            "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label",
+            "rule": "motion-then-manifest"
+          },
+          "new_book": "refresh-field-cycle-855",
+          "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+          "flashed_at": "2026-12-10 04:12:32"
+        },
+        "evaluation": {
+          "cycle": "field-cycle-855",
+          "rule": "motion-then-manifest",
+          "grid": {
+            "step": [
+              1.0,
+              1.0
+            ],
+            "zero": [
+              0.0,
+              0.0
+            ],
+            "bits": 8
+          },
+          "stations": [
+            "A",
+            "B"
+          ],
+          "gestures": [
+            {
+              "label": "tap",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 0,
+              "code": 20,
+              "before_cells": [
+                0,
+                0
+              ]
+            },
+            {
+              "label": "rotate",
+              "stations": [
+                "A",
+                "B"
+              ],
+              "order": 1,
+              "code": 10,
+              "before_cells": [
+                8,
+                0
+              ]
+            }
+          ],
+          "minimum": 1,
+          "windows": {
+            "unique": 4,
+            "included": 4,
+            "conflict_identities": 0,
+            "repeated": 6,
+            "rejected": 0,
+            "station_filtered": 0
+          },
+          "coverage": [
+            {
+              "label": "tap",
+              "station": "A",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            },
+            {
+              "label": "tap",
+              "station": "B",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            },
+            {
+              "label": "rotate",
+              "station": "A",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            },
+            {
+              "label": "rotate",
+              "station": "B",
+              "count": 1,
+              "masked": 0,
+              "mass": 1.0,
+              "required": true,
+              "covered": true
+            }
+          ],
+          "missing": [],
+          "conflicts": [],
+          "rejected": [],
+          "unregistered_labels": [],
+          "extra_stations": [],
+          "candidates": [
+            {
+              "label": "tap",
+              "code": 20,
+              "manifest_order": 0,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                0,
+                0
+              ],
+              "raw": [
+                3.0,
+                0.0
+              ],
+              "cells": [
+                3,
+                0
+              ],
+              "motion": [
+                3,
+                0
+              ],
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "used": 2,
+              "dropped": 0,
+              "mass": 2.0,
+              "station_mass": {
+                "A": 1.0,
+                "B": 1.0
+              },
+              "residual_rms": 1.0,
+              "coverage": [
+                {
+                  "label": "tap",
+                  "station": "A",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                },
+                {
+                  "label": "tap",
+                  "station": "B",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                }
+              ],
+              "missing": [],
+              "conflicts": [],
+              "eligible": true,
+              "block_reasons": []
+            },
+            {
+              "label": "rotate",
+              "code": 10,
+              "manifest_order": 1,
+              "required_stations": [
+                "A",
+                "B"
+              ],
+              "before_cells": [
+                8,
+                0
+              ],
+              "raw": [
+                5.0,
+                0.0
+              ],
+              "cells": [
+                5,
+                0
+              ],
+              "motion": [
+                -3,
+                0
+              ],
+              "motion_l1": 3,
+              "motion_squared": 9,
+              "used": 2,
+              "dropped": 0,
+              "mass": 2.0,
+              "station_mass": {
+                "A": 1.0,
+                "B": 1.0
+              },
+              "residual_rms": 1.0,
+              "coverage": [
+                {
+                  "label": "rotate",
+                  "station": "A",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                },
+                {
+                  "label": "rotate",
+                  "station": "B",
+                  "count": 1,
+                  "masked": 0,
+                  "mass": 1.0,
+                  "required": true,
+                  "covered": true
+                }
+              ],
+              "missing": [],
+              "conflicts": [],
+              "eligible": true,
+              "block_reasons": []
+            }
+          ],
+          "blocked": [],
+          "selection": {
+            "rule": "motion-then-manifest",
+            "chosen_label": "tap",
+            "chosen_code": 20,
+            "chosen_cells": [
+              3,
+              0
+            ],
+            "before_cells": [
+              0,
+              0
+            ],
+            "motion": [
+              3,
+              0
+            ],
+            "motion_l1": 3,
+            "ranking": [
+              {
+                "label": "tap",
+                "code": 20,
+                "eligible": true,
+                "motion_l1": 3,
+                "motion_squared": 9,
+                "manifest_order": 0,
+                "block_reasons": [],
+                "chosen": true
+              },
+              {
+                "label": "rotate",
+                "code": 10,
+                "eligible": true,
+                "motion_l1": 3,
+                "motion_squared": 9,
+                "manifest_order": 1,
+                "block_reasons": [],
+                "chosen": false
+              }
+            ],
+            "rationale": "largest grid-cell displacement from the registered slot; ties broken by earliest manifest position, then slot code, then label"
+          },
+          "ready": true
+        },
+        "writes": 1
+      }
+    },
+    {
+      "path": "/refresh/cycles",
+      "payload": {},
+      "status": 200,
+      "response": {
+        "cycles": [
+          {
+            "id": "field-cycle-855",
+            "book": "field-original-855",
+            "status": "flashed",
+            "device": "wrist-field-855",
+            "created_at": "2026-12-10 04:12:32",
+            "chosen_label": "tap",
+            "chosen_code": 20,
+            "new_book": "refresh-field-cycle-855",
+            "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+            "writes": 1
+          },
+          {
+            "id": "mirror-check-855",
+            "book": "field-original-855",
+            "status": "registered",
+            "device": "wrist-field-855",
+            "created_at": "2026-12-10 04:12:32",
+            "chosen_label": null,
+            "chosen_code": null,
+            "new_book": null,
+            "package": null,
+            "writes": 0
+          },
+          {
+            "id": "conflict-check-855",
+            "book": "field-original-855",
+            "status": "registered",
+            "device": "wrist-field-855",
+            "created_at": "2026-12-10 04:12:32",
+            "chosen_label": null,
+            "chosen_code": null,
+            "new_book": null,
+            "package": null,
+            "writes": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "/recordings/import",
+      "payload": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 9101,
+          "ticks": [
+            1
+          ],
+          "codes": "14"
+        },
+        "package": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status": 404,
+      "response": {
+        "error": "'unknown device package 0000000000000000000000000000000000000000000000000000000000000000'"
+      }
+    },
+    {
+      "path": "/recordings/import",
+      "payload": {
+        "recording": {
+          "device": "wrist-intruder",
+          "sequence": 9102,
+          "ticks": [
+            1
+          ],
+          "codes": "14"
+        },
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f"
+      },
+      "status": 400,
+      "response": {
+        "error": "recording was uploaded from the wrong wristband: package 501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f is bound to wrist-field-855, but the recording claims wrist-intruder"
+      }
+    },
+    {
+      "path": "/recordings/import",
+      "payload": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 777001,
+          "ticks": [
+            2000,
+            2001
+          ],
+          "codes": "1414"
+        },
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f"
+      },
+      "status": 200,
+      "response": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 777001,
+          "ticks": [
+            2000,
+            2001
+          ],
+          "codes": "1414"
+        },
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+        "captured_book": "field-original-855"
+      }
+    },
+    {
+      "path": "/recordings/import",
+      "payload": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 777001,
+          "ticks": [
+            2000,
+            2001
+          ],
+          "codes": "1414"
+        },
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f"
+      },
+      "status": 200,
+      "response": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 777001,
+          "ticks": [
+            2000,
+            2001
+          ],
+          "codes": "1414"
+        },
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+        "captured_book": "field-original-855"
+      }
+    },
+    {
+      "path": "/recordings/read",
+      "payload": {
+        "device": "wrist-field-855",
+        "sequence": 777001,
+        "start": 2000,
+        "stop": 2001
+      },
+      "status": 200,
+      "response": {
+        "device": "wrist-field-855",
+        "sequence": 777001,
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+        "binding": {
+          "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+          "device": "wrist-field-855",
+          "book": "field-original-855",
+          "digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+          "decoder": "field-original-855",
+          "decoder_digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf"
+        },
+        "decoded_book": "field-original-855",
+        "decoded_digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+        "active_book": "field-original-855",
+        "epoch": 1,
+        "samples": [
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              0,
+              0
+            ],
+            "axes": [
+              0.0,
+              0.0
+            ],
+            "tick": 2000
+          }
+        ],
+        "summary": {
+          "count": 1,
+          "start": 2000,
+          "end": 2000,
+          "transitions": [],
+          "idle": 0,
+          "counts": {
+            "tap": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "/recordings/read",
+      "payload": {
+        "device": "wrist-field-855",
+        "sequence": 777001
+      },
+      "status": 200,
+      "response": {
+        "device": "wrist-field-855",
+        "sequence": 777001,
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+        "binding": {
+          "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+          "device": "wrist-field-855",
+          "book": "field-original-855",
+          "digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+          "decoder": "field-original-855",
+          "decoder_digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf"
+        },
+        "decoded_book": "field-original-855",
+        "decoded_digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+        "active_book": "field-original-855",
+        "epoch": 1,
+        "samples": [
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              0,
+              0
+            ],
+            "axes": [
+              0.0,
+              0.0
+            ],
+            "tick": 2000
+          },
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              0,
+              0
+            ],
+            "axes": [
+              0.0,
+              0.0
+            ],
+            "tick": 2001
+          }
+        ],
+        "summary": {
+          "count": 2,
+          "start": 2000,
+          "end": 2001,
+          "transitions": [],
+          "idle": 0,
+          "counts": {
+            "tap": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "/recordings/read",
+      "payload": {
+        "device": "wrist-field-855",
+        "sequence": 9001
+      },
+      "status": 200,
+      "response": {
+        "device": "wrist-field-855",
+        "sequence": 9001,
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "binding": {
+          "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+          "device": "wrist-field-855",
+          "book": "refresh-field-cycle-855",
+          "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+          "decoder": "refresh-field-cycle-855",
+          "decoder_digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c"
+        },
+        "decoded_book": "refresh-field-cycle-855",
+        "decoded_digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "active_book": "field-original-855",
+        "epoch": 1,
+        "samples": [
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              3,
+              0
+            ],
+            "axes": [
+              3.0,
+              0.0
+            ],
+            "tick": 100
+          },
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              3,
+              0
+            ],
+            "axes": [
+              3.0,
+              0.0
+            ],
+            "tick": 101
+          }
+        ],
+        "summary": {
+          "count": 2,
+          "start": 100,
+          "end": 101,
+          "transitions": [],
+          "idle": 0,
+          "counts": {
+            "tap": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "/packages/inspect",
+      "payload": {
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f"
+      },
+      "status": 200,
+      "response": {
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f",
+        "device": "wrist-field-855",
+        "book": "field-original-855",
+        "digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+        "package_digest": "82bca0efff214907f8b51f258151474cb9f5a12bae17eeb37022fce5a61ba8bf",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "weights": [
+          1.0,
+          1.0
+        ],
+        "slots": [
+          {
+            "code": 10,
+            "label": "rotate",
+            "cells": [
+              8,
+              0
+            ],
+            "axes": [
+              8.0,
+              0.0
+            ]
+          },
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              0,
+              0
+            ],
+            "axes": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/packages/inspect",
+      "payload": {
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387"
+      },
+      "status": 200,
+      "response": {
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "device": "wrist-field-855",
+        "book": "refresh-field-cycle-855",
+        "digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "package_digest": "2a47d7341f6a5c9c5714b03f3850fe80fd7731779785d7560f2a977b7d83cd5c",
+        "grid": {
+          "step": [
+            1.0,
+            1.0
+          ],
+          "zero": [
+            0.0,
+            0.0
+          ],
+          "bits": 8
+        },
+        "weights": [
+          1.0,
+          1.0
+        ],
+        "slots": [
+          {
+            "code": 10,
+            "label": "rotate",
+            "cells": [
+              8,
+              0
+            ],
+            "axes": [
+              8.0,
+              0.0
+            ]
+          },
+          {
+            "code": 20,
+            "label": "tap",
+            "cells": [
+              3,
+              0
+            ],
+            "axes": [
+              3.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/packages/inspect",
+      "payload": {
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387",
+        "device": "wrist-intruder"
+      },
+      "status": 400,
+      "response": {
+        "error": "package a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387 is bound to wristband wrist-field-855, not wrist-intruder"
+      }
+    },
+    {
+      "path": "/recordings/import",
+      "payload": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 777001,
+          "ticks": [
+            2000,
+            2001
+          ],
+          "codes": "1414"
+        },
+        "package": "a44e55bfc9454248ddda0ec4e7e6f183a99bd2a5ba9d96a5142a98bed601c387"
+      },
+      "status": 400,
+      "response": {
+        "error": "recording sequence has changed content or package"
+      }
+    },
+    {
+      "path": "/recordings/import",
+      "payload": {
+        "recording": {
+          "device": "wrist-field-855",
+          "sequence": 777001,
+          "ticks": [
+            2000,
+            2001
+          ],
+          "codes": "140a"
+        },
+        "package": "501ea7978d1cd3a4f23da91a6367dbe4d8dac421060cb15ba575607c3027236f"
+      },
+      "status": 400,
+      "response": {
+        "error": "recording sequence has changed content or package"
+      }
+    },
+    {
+      "path": "/recordings/read",
+      "payload": {
+        "device": "wrist-field-855",
+        "sequence": 999999
+      },
+      "status": 404,
+      "response": {
+        "error": "'recording does not exist: wrist-field-855#999999'"
+      }
+    }
+  ]
+}

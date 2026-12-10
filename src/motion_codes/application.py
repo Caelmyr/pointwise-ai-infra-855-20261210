@@ -11,6 +11,7 @@ from .codebooks import Codebook, Vault, confusion_grid
 from .devices import Installer, decision_margins, encode, evaluate
 from .recordings import Library, align, steady_segments
 from .reducer import as_slots, fit, independent_pairs, station_sensitivity
+from .refresh import RefreshService
 from .diagnostics.resolution import profile, select_minimum
 
 
@@ -19,6 +20,7 @@ class Workstation:
         self.vault = Vault(path)
         self.installer = Installer(self.vault)
         self.library = Library(self.vault, self.installer)
+        self.refresh = RefreshService(self.vault, self.installer)
         self.business = {
             "/fit": fit,
             "/fit/sensitivity": station_sensitivity,
@@ -31,6 +33,7 @@ class Workstation:
             "/grid/pack": self.pack_grid,
             "/books/boundary": self.boundary,
             "/packages/export": self.export_package,
+            "/packages/inspect": self.inspect_package,
             "/recordings/compare": self.compare_tapes,
             "/diagnostics/resolution": self.profile,
 
@@ -48,6 +51,24 @@ class Workstation:
             "/recordings/read": self.timeline,
             "/recordings/list": lambda d: self.library.list_recordings(d["device"], d.get("after", -1), d.get("limit", 32)),
             "/recordings/download": self.download,
+
+            "/refresh/register": self.refresh.register,
+            "/refresh/ingest": self.refresh.ingest,
+            "/refresh/evaluate": self.refresh.evaluate_route,
+            "/refresh/plan": self.refresh.evaluate_route,
+            "/refresh/coverage": self.refresh.evaluate_route,
+            "/refresh/status": self.refresh.status,
+            "/refresh/flash": self.refresh.flash,
+            "/refresh/apply": self.refresh.flash,
+            "/refresh/cycles": self.refresh.list_cycles,
+            # Short aliases for the same maintenance-cycle entry points.
+            "/cycles/register": self.refresh.register,
+            "/cycles/ingest": self.refresh.ingest,
+            "/cycles/evaluate": self.refresh.evaluate_route,
+            "/cycles/coverage": self.refresh.evaluate_route,
+            "/cycles/status": self.refresh.status,
+            "/cycles/flash": self.refresh.flash,
+            "/cycles/list": self.refresh.list_cycles,
         }
 
     def margins(self, data):
@@ -74,6 +95,15 @@ class Workstation:
     def export_package(self, data):
         packet = encode(self.installer.get(data["package"]))
         return {"binary_base64": base64.b64encode(packet).decode("ascii"), "bytes": len(packet)}
+
+    def inspect_package(self, data):
+        """Show a package's device binding, identity and every slot's prototype coordinates."""
+        info, book = self.installer.book_for(data["package"], data.get("device"))
+        return dict(package=info["package"], device=info["device"], book=book.name,
+                    digest=book.digest, package_digest=info["digest"],
+                    grid=book.grid.wire(), weights=list(book.weights),
+                    slots=[slot.wire() | {"axes": list(book.grid.dequantize(slot.coordinates))}
+                           for slot in book.slots.values()])
 
     def compare_tapes(self, data):
         return align(self.timeline(data["before"]), self.timeline(data["after"]))

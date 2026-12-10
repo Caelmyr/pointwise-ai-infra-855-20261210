@@ -36,12 +36,28 @@ class Installer:
     def get(self, package):
         stored = self.vault.db.execute("SELECT * FROM packages WHERE id=?", (package,)).fetchone()
         if stored is None:
-            raise KeyError("unknown device package")
+            raise KeyError(f"unknown device package {package}")
         data = json.loads(stored["body"])
         identity = data.pop("package")
         if sha256(canonical(data).encode()).hexdigest() != identity or stored["id"] != identity:
             raise ValueError("device package digest mismatch")
         return data | {"package": identity}
+
+    def book_for(self, package, device=None):
+        """Resolve the exact calibrated codebook embedded in a package.
+
+        Unknown package ids raise ``KeyError`` (surfaced as 404); a package bound to
+        another wristband raises ``ValueError`` (surfaced as 400).
+        """
+        info = self.get(package)
+        if device is not None and info["device"] != device:
+            raise ValueError(
+                f"package {package} is bound to wristband {info['device']}, "
+                f"not {device}")
+        book = self.vault.get(info["book"])
+        if book.digest != info["digest"]:
+            raise ValueError("package calibration no longer matches its codebook")
+        return info, book
 
     def classify(self, package, device, axes):
         info = self.get(package)
